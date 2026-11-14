@@ -18,6 +18,11 @@ app.use(express.json());
 app.use(cors());
 app.use(morgan('dev'));
 
+app.post('/api/register', (req, res) => {
+  console.log(req.body);
+  res.json({ message: 'Registro exitoso' });
+});
+
 //Exportamos la app
 module.exports = app;
 
