@@ -13,7 +13,7 @@ registerForm.addEventListener('submit', async (e) => {
 
   try {
     // 3. Usamos 'await' para esperar la respuesta del servidor
-    const response = await fetch('http://localhost:8080/api/register', {
+    const response = await fetch('http://localhost:8080/user/register', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
