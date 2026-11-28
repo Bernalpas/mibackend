@@ -13,7 +13,7 @@ registerForm.addEventListener('submit', async (e) => {
 
   try {
     // 3. Usamos 'await' para esperar la respuesta del servidor
-    const response = await fetch('http://localhost:8080/user/register', {
+    const response = await fetch('https://mibackend-production-c925.up.railway.app/user/register', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
