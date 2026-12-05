@@ -4,6 +4,9 @@ const User = require('../model/userModel.cjs');
 // 2. importamos bcrypt para encriptar la contraseña
 const bcrypt = require('bcrypt');
 
+//3. Importamos la función enviarMailUser
+const enviarMailUser = require('../helpers/sendMail.cjs');
+
 const userRegister = async (req, res) => {
 
   console.log(req.body);
@@ -46,7 +49,18 @@ const userRegister = async (req, res) => {
     // the document is not persisted to MongoDB until you call `save()`.
     await newUser.save();
 
+    // Envío de Mail al user creado: Función en helpers
+    await enviarMailUser(name, email);
+
+    if(enviarMailUser){
+      console.log('Mail Enviado');  
+    }
+    else{
+      console.log('Mail no enviado');
+    }
+
     res.json({ message: 'Registro exitoso' });
+
   }catch(err){
     console.log(err);
     res.json({ message: 'Registro fallido' });
